@@ -12,6 +12,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.hibernate.Hibernate;
+
 
 import java.util.HashSet;
 import java.util.List;
@@ -69,6 +71,8 @@ public class PersonagemService {
         sincronizarProficiencias(savedPersonagem, requestDTO.proficiencias());
         sincronizarMagias(savedPersonagem, requestDTO.magias());
 
+        Hibernate.initialize(classe.getProficienciaSalvaguarda());
+        Hibernate.initialize(classe.getListaProficienciasClasse());
         return PersonagemResponseDTO.from(savedPersonagem, classe, catalogo());
     }
 
@@ -78,6 +82,8 @@ public class PersonagemService {
     public PersonagemResponseDTO buscarPersonagemPorId(Long id) {
         Personagem personagem = findById(id);
         Classe classe = personagem.getClassePersonagem();
+        Hibernate.initialize(classe.getProficienciaSalvaguarda());
+        Hibernate.initialize(classe.getListaProficienciasClasse());
         return PersonagemResponseDTO.from(personagem, classe, catalogo());
     }
 
@@ -92,10 +98,16 @@ public class PersonagemService {
                 .toList();
     }
 
+    @Transactional(readOnly = true)
     public List<PersonagemResponseDTO> listarPorUsuario(Long usuarioId) {
+        List<Pericia> cat = catalogo();
         return personagemRepository.findByUsuarioId(usuarioId)
                 .stream()
-                .map(p -> PersonagemResponseDTO.from(p, p.getClassePersonagem(), catalogo()))
+                .map(p -> {
+                    Hibernate.initialize(p.getClassePersonagem().getProficienciaSalvaguarda());
+                    Hibernate.initialize(p.getClassePersonagem().getListaProficienciasClasse());
+                    return PersonagemResponseDTO.from(p, p.getClassePersonagem(), cat);
+                })
                 .toList();
     }
 
