@@ -1,3 +1,4 @@
+/*
 package com.example.RPG_Manager20.Config;
 
 import org.springframework.context.annotation.Configuration;
@@ -21,3 +22,5 @@ public class CorsConfig implements WebMvcConfigurer {
                 "http://localhost:4200",};
     }
 }
+
+ */
