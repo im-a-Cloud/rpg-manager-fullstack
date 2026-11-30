@@ -17,7 +17,6 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/classes")  // ← MUDAR PARA "/classes" (plural e consistente)
-@CrossOrigin(origins = "http://localhost:4200")
 public class ClasseController {
 
     @Autowired

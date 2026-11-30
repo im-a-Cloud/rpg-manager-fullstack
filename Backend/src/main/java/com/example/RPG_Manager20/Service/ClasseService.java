@@ -8,7 +8,7 @@ import com.example.RPG_Manager20.Model.Mapper.ClasseMapper;
 import com.example.RPG_Manager20.Model.Mapper.ProficienciaMapper;
 import com.example.RPG_Manager20.Repository.ClasseRepository;
 import com.example.RPG_Manager20.Repository.ProficienciaRepository;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -73,6 +73,7 @@ public class ClasseService {
     // ============================================
     // LISTAR TODAS - RETORNA DTO
     // ============================================
+    @Transactional(readOnly = true) // <--- ADICIONE ESTA LINHA
     public List<ClasseDTO> listarTodas() {
         List<Classe> classes = classeRepository.findAll();
         return classes.stream()

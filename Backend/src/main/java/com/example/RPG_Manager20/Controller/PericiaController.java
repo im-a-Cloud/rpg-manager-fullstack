@@ -17,7 +17,6 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/pericias")  // ← PLURAL (padrão REST)
-@CrossOrigin(origins = "http://localhost:4200")
 public class PericiaController {
 
     @Autowired

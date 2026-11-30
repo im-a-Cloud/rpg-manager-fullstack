@@ -4,10 +4,10 @@ import com.example.RPG_Manager20.Model.DTO.PericiaDTO;
 import com.example.RPG_Manager20.Model.Entities.Pericia;
 import com.example.RPG_Manager20.Model.Enums.ErrorMessageUtils;
 import com.example.RPG_Manager20.Repository.PericiaRepository;
-import com.example.RPG_Manager20.Repository.PersonagemRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -23,6 +23,8 @@ public class PericiaService {
     public Pericia save(Pericia pericia){
         return periciaRepository.save(pericia);
     }
+    @Transactional(readOnly = true) // <--- ADICIONE
+
     public List<Pericia> list(){
         return periciaRepository.findAll();
     }
