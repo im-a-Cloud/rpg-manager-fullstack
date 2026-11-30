@@ -66,10 +66,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                     SecurityContextHolder.getContext().setAuthentication(authentication);
                 }
             }
-        } else {
-            System.out.println("⚠️ [JWT] Sem header Authorization");
         }
-
         filterChain.doFilter(request, response);
     }
 }
